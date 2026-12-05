@@ -14,5 +14,34 @@ s = set()
 print(s)
 print(type(s))
 
+
+# len , min ,max
+
+
 prices = {12, 45, 65, 87, 98, 65}
 print(len(prices))
+print(max(prices))
+print(min(prices))
+
+stock = {'AAPL',"MSFT","GOOGL","AMZN","FB","TSLA","NFLX","NVDA","INTC","IBM"}
+print(max(stock))
+print(min(stock))
+
+
+# remove
+s = {10, 20, 30}
+s.remove(20)
+
+print(s)
+
+# ADD
+s = {10, 20, 30}
+s.add(40)
+
+print(s)
+
+# Dicard
+s = {10, 20, 30}
+s.discard(40)
+
+print(s)
