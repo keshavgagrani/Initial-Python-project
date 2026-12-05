@@ -43,7 +43,7 @@ stock = {'company' : 'QRST', 'price' : 230,'EDIDTA' : 14548, 'Put Option' : 'Buy
 stock.values()
 print(stock.values())
 
-# Example
+# Example(type conversion)
 
 stock_prices = {
     'Company': 'Laures',
@@ -52,3 +52,23 @@ stock_prices = {
 values_list = list(stock_prices.values())
 
 print(values_list)
+
+storck = {
+    'Company': 'QRST',
+    'Price': 230,'EBDITA' : 14548, 'Put Option' : 'Buy'}
+stock.clear()
+print(stock)
+
+# Example2
+s = "hello Keshav gagrani"
+
+words = s.split()
+name = {}
+
+for word in words:
+    if word in name:
+        name[word] += 1
+    else:
+        name[word] = 1
+
+print(name)
