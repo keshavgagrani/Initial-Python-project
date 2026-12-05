@@ -2,7 +2,7 @@
 # print(type(companies))
 
 # type conversion
-list1 = [12, 45, 65, 87, 98.65]
+list1 = [12, 45, 65, 87, 98, 65]
 
 t = tuple(list1)
 
@@ -45,3 +45,10 @@ s = {10, 20, 30}
 s.discard(40)
 
 print(s)
+s.pop()
+del prices
+
+old_prices = {12, 45, 65, 87, 98, 65}
+new_prices = {100, 200, 300, 12,45,87}
+print(old_prices.union(new_prices))
+print(old_prices.intersection(new_prices))
