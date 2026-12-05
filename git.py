@@ -42,3 +42,13 @@ print(stock_prices['company'])
 stock = {'company' : 'QRST', 'price' : 230,'EDIDTA' : 14548, 'Put Option' : 'Buy'}
 stock.values()
 print(stock.values())
+
+# Example
+
+stock_prices = {
+    'Company': 'Laures',
+    'Price': 245
+}
+values_list = list(stock_prices.values())
+
+print(values_list)
