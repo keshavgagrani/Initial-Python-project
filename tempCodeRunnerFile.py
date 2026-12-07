@@ -1,2 +1,1 @@
-s.pop()
-# del prices
+add()
