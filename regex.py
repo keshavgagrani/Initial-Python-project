@@ -39,3 +39,166 @@ print("\n=== Hashtag Extraction ===")
 
 text = "Learning #Python and #MachineLearning is fun! #AI"
 print(extract_hashtags(text))
+
+# Reading a text file
+
+
+
+try:
+    
+    file = open("data.txt", "r")
+
+    
+    content = file.read()
+
+except FileNotFoundError:
+    print("Error: File not found!")
+
+except Exception as e:
+    print("Error:", e)
+
+else:
+    print("File read successfully!")
+    print("File Content:")
+    print(content)
+
+finally:
+    try:
+        file.close()
+        print("File closed successfully!")
+    except NameError:
+        print("File was not opened.")
+
+
+#   Exception Handling in a Banking Application
+
+
+try:
+    balance = 5000
+
+    amount = int(input("Enter withdrawal amount: "))
+
+    if amount <= 0:
+        raise ValueError("Amount must be greater than zero")
+
+    if amount > balance:
+        raise ValueError("Insufficient balance")
+
+    balance = balance - amount
+
+except ValueError as e:
+    print("Error:", e)
+
+else:
+    print("Withdrawal successful!")
+    print("Remaining balance:", balance)
+
+finally:
+    print("Thank you for using our banking service!")
+
+
+# Creating custom exception
+
+class InsufficientBalanceError(Exception):
+    pass
+
+balance = 5000
+
+try:
+    amount = int(input("Enter withdrawal amount: "))
+
+    if amount > balance:
+        raise InsufficientBalanceError("Insufficient balance!")
+
+    balance -= amount
+
+except InsufficientBalanceError as e:
+    print("Bank Error:", e)
+
+except ValueError:
+    print("Please enter a valid amount.")
+
+else:
+    print("Withdrawal successful!")
+    print("Available balance:", balance)
+
+finally:
+    print("Transaction completed.")
+
+
+# Custom Exceptions
+
+class InsufficientBalanceError(Exception):
+    pass
+
+class InvalidAmountError(Exception):
+    pass
+
+
+# Initial Balance
+balance = 10000
+
+
+while True:
+    print("\n===== BANKING APPLICATION =====")
+    print("1. Check Balance")
+    print("2. Deposit Money")
+    print("3. Withdraw Money")
+    print("4. Exit")
+
+    try:
+        choice = int(input("Enter your choice: "))
+
+        if choice == 1:
+            print("Your balance is:", balance)
+
+        elif choice == 2:
+            amount = int(input("Enter deposit amount: "))
+
+            if amount <= 0:
+                raise InvalidAmountError(
+                    "Deposit amount must be positive!"
+                )
+
+            balance += amount
+            print("Amount deposited successfully!")
+            print("New balance:", balance)
+
+        elif choice == 3:
+            amount = int(input("Enter withdrawal amount: "))
+
+            if amount <= 0:
+                raise InvalidAmountError(
+                    "Withdrawal amount must be positive!"
+                )
+
+            if amount > balance:
+                raise InsufficientBalanceError(
+                    "Insufficient account balance!"
+                )
+
+            balance -= amount
+            print("Withdrawal successful!")
+            print("Remaining balance:", balance)
+
+        elif choice == 4:
+            print("Thank you for banking with us!")
+            break
+
+        else:
+            print("Invalid choice! Please select 1 to 4.")
+
+    except ValueError:
+        print("Error: Please enter numbers only.")
+
+    except InvalidAmountError as e:
+        print("Invalid Amount:", e)
+
+    except InsufficientBalanceError as e:
+        print("Bank Error:", e)
+
+    else:
+        print("Transaction processed successfully.")
+
+    finally:
+        print("Thank you for using our banking system!")
